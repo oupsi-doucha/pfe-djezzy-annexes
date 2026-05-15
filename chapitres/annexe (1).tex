@@ -1,0 +1,247 @@
+\chapter*{Annexe}
+
+\section*{Captures supplémentaires du tableau de bord}
+
+Cette annexe présente des captures supplémentaires liées à la réalisation du tableau de bord Power BI et aux différentes étapes du projet.
+
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.9\textwidth]{figure/filtre_wilaya.png}
+    \caption{Page d'accueil du tableau de bord Power BI — filtre par wilaya appliqué sur Alger}
+    \label{fig:filtre_wilaya}
+\end{figure}
+
+
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.9\textwidth]{figure/dashboard_network.png}
+    \caption{Vue réseau du tableau de bord Power BI}
+    \label{fig:annexe_dashboard_network}
+\end{figure}
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.9\textwidth]{figure/dashboard_marketing.png}
+    \caption{Vue commerciale du tableau de bord Power BI}
+    \label{fig:annexe_dashboard_marketing}
+\end{figure}
+
+\section*{Interface Web Djeezy Analytics}
+
+
+
+Cette annexe présente les différentes pages de la plateforme web Djeezy Analytics. La solution web repose sur une architecture client-serveur : un serveur Node.js expose une API REST qui lit les fichiers CSV issus du processus ETL, effectue les calculs des KPI dans des fichiers JavaScript dédiés regroupés dans un dossier backend, puis transmet les résultats aux pages HTML affichées côté client. La visualisation des données est assurée par la bibliothèque Chart.js pour les graphiques interactifs (barres, courbes, doughnut), et par Leaflet.js pour la carte choroplèthe représentant les wilayas algériennes colorées selon leur taux de disponibilité réseau. Un système de filtrage dynamique par wilaya permet de mettre à jour l'ensemble des indicateurs en temps réel sans rechargement de page.
+
+
+
+
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.9\textwidth]{figure/web_home.png}
+    \caption{Page d'accueil de la plateforme Djeezy Analytics -- Vue d'ensemble réseau}
+    \label{fig:web_home}
+\end{figure}
+
+Cette figure représente la page d'accueil de la plateforme web. Elle affiche les principaux KPI réseau et commerciaux sous forme de cartes, accompagnés de graphiques d'évolution. Les indicateurs affichés incluent le nombre de BTS, le montant total d'activation, le nombre de transactions d'activation, le trafic total consommé, le montant total des recharges et le taux de disponibilité réseau. Ces valeurs sont calculées côté serveur à partir des fichiers CSV correspondants et transmises via l'API Node.js à la page HTML pour affichage.
+
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.9\textwidth]{figure/web_carte.png}
+    \caption{Cartographie interactive de la performance réseau par wilaya}
+    \label{fig:web_carte}
+\end{figure}
+
+Cette figure représente la carte choroplèthe de l'Algérie intégrée dans la page d'accueil. Elle affiche la répartition géographique du taux de disponibilité réseau par wilaya, calculé à partir du fichier fact\_availability\_network. Chaque wilaya est colorée selon les seuils définis : vert pour une disponibilité supérieure ou égale à 98\%, orange entre 96\% et 98\%, et rouge en dessous de 96\%. La carte est générée côté client à l'aide de la bibliothèque Leaflet.js.
+
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.9\textwidth]{figure/web_network.png}
+    \caption{Page de suivi des performances réseau}
+    \label{fig:web_network}
+\end{figure}
+
+Cette figure représente la page Network Performance de la plateforme. Elle affiche les indicateurs techniques du réseau, notamment le trafic moyen par utilisateur, le Call Drop Rate (CDR) et le Call Setup Success Rate (CSSR), accompagnés de graphiques d'évolution mensuelle et de la répartition des BTS par technologie. Ces KPI sont calculés dans les fichiers JavaScript du backend à partir des fichiers fact\_quality\_network et fact\_traffic\_capacity\_network, puis exposés via des routes de l'API Node.js.
+
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.9\textwidth]{figure/web_commercial.png}
+    \caption{Page des performances commerciales -- KPI Marketing \& Ventes}
+    \label{fig:web_commercial}
+\end{figure}
+
+
+Cette figure représente la page Commercial Performance de la plateforme. Elle présente les principaux indicateurs commerciaux, notamment les ventes totales, le taux d'activation le jour même et la performance moyenne des points de vente, accompagnés du classement des wilayas et des POS les plus actifs. Les calculs sont réalisés côté serveur à partir des fichiers fact\_sales et dim\_pos, agrégés par les scripts JavaScript du backend et transmis à l'interface via l'API.
+
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.9\textwidth]{figure/web_prediction.png}
+    \caption{Page de prédiction de l'inactivité des points de vente}
+    \label{fig:web_prediction}
+\end{figure}
+
+Cette figure représente la page POS Inactivity Prediction de la plateforme. Elle affiche les résultats du modèle de Machine Learning intégré à la solution, notamment le nombre total de POS, le nombre de POS prédits inactifs et actifs, le taux de risque global et le score moyen d'inactivité. Ces résultats ont été générés lors de la phase de Machine Learning, exportés sous forme de fichier CSV, puis chargés et affichés par le backend Node.js. Les visualisations incluent la répartition des POS par wilaya et par région selon leur niveau de risque prédit.
+
+
+\section*{ Processus ETL et Module Machine Learning}
+\addcontentsline{toc}{section}{Annexe B — Processus ETL et Module Machine Learning}
+
+Cette annexe présente les principales étapes du processus ETL et du module Machine Learning développés dans le cadre de ce projet. Le code est implémenté en Python sur Google Colab et organisé en quatre notebooks distincts couvrant le nettoyage des données commerciales, le nettoyage des données réseau, le modèle de base et le modèle avancé de prédiction de l'inactivité des points de vente.
+
+\subsection*{1 ETL Commercial}
+
+Avant d'appliquer le nettoyage, une phase de data profiling est réalisée sur chaque table brute afin d'identifier les problèmes présents dans les données : valeurs manquantes, doublons, types incorrects et valeurs aberrantes.
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.9\textwidth]{figure/etl_profiling.png}
+    \caption{Data profiling — analyse des valeurs manquantes par table}
+    \label{fig:etl_profiling}
+\end{figure}
+
+Un ensemble de fonctions de nettoyage génériques est ensuite défini et appliqué à toutes les tables : standardisation des noms de colonnes en minuscules avec remplacement des espaces par des underscores, nettoyage des valeurs textuelles, nettoyage des identifiants et conversion des dates et colonnes numériques.
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.9\textwidth]{figure/etl_functions_general.png}
+    \caption{Fonctions de nettoyage génériques — exemple de \texttt{clean\_column\_names}}
+    \label{fig:etl_functions_general}
+\end{figure}
+
+Ces fonctions sont ensuite adaptées selon les besoins et les particularités de chaque table. À l'issue du nettoyage, les tables sont structurées selon le schéma en étoile retenu et exportées en fichiers CSV prêts à être importés dans Power BI.
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.9\textwidth]{figure/etl_export_commercial.png}
+    \caption{Export des tables de dimensions et de faits en fichiers CSV}
+    \label{fig:etl_export_commercial}
+\end{figure}
+
+\subsection*{2 ETL Réseau}
+
+Le même processus est appliqué aux données réseau. Une phase de data profiling est d'abord réalisée sur les quatre tables brutes afin d'analyser leur structure, leurs valeurs manquantes, leurs doublons et la plage de dates couverte.
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.9\textwidth]{figure/etl_net_profiling.png}
+    \caption{Data profiling des tables réseau brutes}
+    \label{fig:etl_net_profiling}
+\end{figure}
+
+Des traitements spécifiques sont ensuite appliqués selon les besoins de chaque table. Pour la table BTS, les coordonnées géographiques sont vérifiées par rapport aux frontières de l'Algérie et les valeurs aberrantes sont corrigées par la médiane de la wilaya correspondante.
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.9\textwidth]{figure/etl_network_gps.png}
+    \caption{Correction des coordonnées GPS hors des frontières algériennes}
+    \label{fig:etl_network_gps}
+\end{figure}
+
+À l'issue du nettoyage, les tables sont exportées en fichiers CSV : \texttt{dim\_bts}, \texttt{dim\_date\_network}, \texttt{fact\_quality\_network}, \texttt{fact\_availability\_network} et \texttt{fact\_traffic\_capacity\_network}.
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.9\textwidth]{figure/etl_net_export.png}
+    \caption{Export des tables réseau nettoyées en fichiers CSV}
+    \label{fig:etl_net_export}
+\end{figure}
+
+
+% ============================================================
+\subsection*{3 Machine Learning — Modèle de base}
+% ============================================================
+
+Le premier modèle est entraîné uniquement à partir de la table \texttt{dim\_pos}. Les colonnes susceptibles d'introduire une fuite de données sont supprimées avant l'entraînement, notamment \texttt{pos\_status}, \texttt{sim\_partner\_status} et \texttt{auxiliary\_sim\_status}, car elles contiennent directement l'information que le modèle doit prédire.
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.9\textwidth]{figure/ml_baseline_leakage.png}
+    \caption{Suppression des colonnes à risque de data leakage}
+    \label{fig:ml_baseline_leakage}
+\end{figure}
+
+Un pipeline de prétraitement est construit : les valeurs manquantes textuelles sont remplacées par \texttt{Unknown} puis encodées par One-Hot Encoding, et les valeurs manquantes numériques sont remplacées par la médiane. Le modèle Random Forest est entraîné avec 200 arbres. Les résultats obtenus sont une accuracy de 62,4\% et un F1-score de 66,75\%.
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.9\textwidth]{figure/ml_baseline_results.png}
+    \caption{Résultats du modèle de base — accuracy 62,4\%, F1-score 66,75\%}
+    \label{fig:ml_baseline_results}
+\end{figure}
+
+% ============================================================
+\subsection*{4 Machine Learning — Modèle avancé}
+% ============================================================
+
+Le modèle avancé enrichit les données de \texttt{dim\_pos} avec des indicateurs d'activité agrégés depuis \texttt{fact\_sales} et \texttt{fact\_refill}. Les trois tables sont fusionnées par jointure gauche afin de conserver tous les points de vente, y compris ceux sans activité enregistrée.
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.9\textwidth]{figure/ml_advanced_merge.png}
+    \caption{Feature engineering et fusion des tables dim\_pos, fact\_sales et fact\_refill}
+    \label{fig:ml_advanced_merge}
+\end{figure}
+
+Quatre modèles sont comparés : Régression Logistique, Random Forest de base, Random Forest avancé et Gradient Boosting. Le Gradient Boosting obtient les meilleures performances avec une accuracy de 66,95\% et un F1-score de 72,21\%.
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.9\textwidth]{figure/ml_advanced_comparison.png}
+    \caption{Comparaison des performances des modèles de classification}
+    \label{fig:ml_advanced_comparison}
+\end{figure}
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.7\textwidth]{figure/ml_advanced_results.png}
+    \caption{Résultats du meilleur modèle — Gradient Boosting (accuracy : 66,95\%, F1-score : 72,21\%)}
+    \label{fig:ml_advanced_results}
+\end{figure}
+
+Pour chaque POS, le modèle génère une probabilité d'inactivité et un niveau de risque : \textit{Normal} pour une probabilité d'activité supérieure à 70\%, \textit{Warning} entre 40\% et 70\%, et \textit{Critical} en dessous de 40\%. Ces résultats sont exportés en CSV et intégrés dans Power BI et la plateforme web.
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.9\textwidth]{figure/ml_advanced_risk.png}
+    \caption{Attribution du niveau de risque et export des prédictions finales}
+    \label{fig:ml_advanced_risk}
+\end{figure}
+
+
+\section*{ Mesures DAX et Seuils de Performance}
+\addcontentsline{toc}{section}{Annexe C — Mesures DAX et Seuils de Performance}
+
+Afin de permettre une lecture intuitive et rapide des indicateurs de performance, des mesures DAX de colorisation conditionnelle ont été définies dans Power BI. Chaque mesure associe une couleur à un KPI selon des seuils prédéfinis : vert (\texttt{\#03C03C}) pour une situation normale, orange (\texttt{\#FC4E00}) pour une situation à surveiller, et rouge (\texttt{\#FF0000}) pour une situation critique.
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.5\textwidth]{figure/dax_cdr.png}
+    \caption{Mesure DAX de colorisation conditionnelle — CDR (Call Drop Rate)}
+    \label{fig:dax_cdr}
+\end{figure}
+
+Pour le CDR, le seuil vert correspond à une valeur inférieure à 1\%, le seuil orange à une valeur comprise entre 1\% et 2\%, et le seuil rouge à une valeur supérieure à 2\%.
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.5\textwidth]{figure/dax_cssr.png}
+    \caption{Mesure DAX de colorisation conditionnelle — CSSR (Call Setup Success Rate)}
+    \label{fig:dax_cssr}
+\end{figure}
+
+Pour le CSSR, le seuil vert correspond à une valeur supérieure ou égale à 98\%, le seuil orange à une valeur comprise entre 95\% et 98\%, et le seuil rouge à une valeur inférieure à 95\%.
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.5\textwidth]{figure/dax_traffic.png}
+    \caption{Mesure DAX de colorisation conditionnelle — Avg Traffic per User}
+    \label{fig:dax_traffic}
+\end{figure}
+
+Pour le trafic moyen par utilisateur, le seuil vert correspond à une valeur supérieure à 0,25 GB, le seuil orange à une valeur comprise entre 0,15 GB et 0,25 GB, et le seuil rouge à une valeur inférieure à 0,15 GB.
